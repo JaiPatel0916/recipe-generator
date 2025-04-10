@@ -1,0 +1,41 @@
+/* src/components/IngredientList.module.css */
+
+.container {
+    margin: 2rem auto;
+    padding: 1rem;
+    max-width: 900px;
+    text-align: center;
+}
+
+.cardContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 1rem 0;
+}
+
+.card {
+    background-color: #f9f9f9;
+    padding: 1rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 200px;
+}
+
+.deleteButton {
+    background-color: #ff4d4d;
+    border: none;
+    color: white;
+    padding: 0.5rem 0.8rem;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    font-weight: 500;
+}
+
+.deleteButton:hover {
+    background-color: #e04343;
+}
