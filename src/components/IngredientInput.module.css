@@ -1,39 +1,101 @@
-/* src/components/IngredientInput.module.css */
-
+/* Form with glassmorphism effect */
 .form {
+    background: rgba(255, 255, 255, 0.1);
+    /* Transparent background for glass effect */
+    backdrop-filter: blur(10px);
+    /* Add blur for glassmorphism */
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 500px;
+    margin: 3rem auto;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 0.8rem;
-    padding: 1rem;
-    margin-bottom: 2rem;
+    gap: 1rem;
+    animation: slideUp 0.8s ease-out;
+    z-index: 2;
 }
 
-input,
-select {
-    padding: 0.6rem;
-    width: 250px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
+/* Input fields styling */
+.input,
+.select {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.6);
+    /* Light background */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #333;
     font-size: 1rem;
+    transition: all 0.3s ease;
 }
 
-button {
-    padding: 0.6rem 1.2rem;
-    background-color: #4CAF50;
-    color: white;
+/* Focus styles for inputs */
+.input:focus,
+.select:focus {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: #ff6f61;
+    outline: none;
+}
+
+/* Floating effect for labels */
+.inputWrapper {
+    position: relative;
+}
+
+.inputWrapper label {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #aaa;
+    /* Light color when not focused */
+    font-size: 1rem;
+    /* Default size */
+    transition: all 0.2s ease-in-out;
+}
+
+/* Floating label on focus */
+.input:focus+label,
+.select:focus+label {
+    top: -10px;
+    font-size: 1.2rem;
+    /* Slightly larger when floating */
+    color: #0f0f0f;
+    /* New color when focused */
+}
+
+/* Button styling */
+.button {
+    padding: 15px;
+    background: #ff6f61;
     border: none;
-    border-radius: 8px;
+    color: white;
+    font-size: 1.2rem;
+    border-radius: 15px;
     cursor: pointer;
-    font-weight: 500;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 1rem;
 }
 
-button:hover {
-    background-color: #43a047;
+/* Button hover effect */
+.button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
 }
 
-.message {
-    margin-top: 0.5rem;
-    font-size: 0.95rem;
-    color: #444;
+/* Smooth animation for form */
+@keyframes slideUp {
+    0% {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
 }
+

@@ -1,77 +1,89 @@
 // src/components/IngredientInput.jsx
 
 import React, { useState } from 'react';
-import styles from './IngredientInput.module.css';
+import styles from './IngredientInput.module.css'; // ✅ Import the CSS module
 
-const IngredientInput = () => {
+const IngredientInput = ({ onAdd }) => {
   const [name, setName] = useState('');
   const [quantity, setQuantity] = useState('');
   const [unit, setUnit] = useState('');
-  const [message, setMessage] = useState('');
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-
-    // Basic input validation
     if (!name || !quantity || !unit) {
-      setMessage('Please fill in all fields.');
+      alert('Please fill in all fields');
       return;
     }
 
-    try {
-      const response = await fetch('http://localhost:5500/api/ingredients/add', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, quantity, unit }),
+    fetch('http://localhost:5500/api/ingredients/add', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, quantity, unit }),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && data.ingredient) {
+          onAdd(data.ingredient);
+          setName('');
+          setQuantity('');
+          setUnit('');
+        } else {
+          console.error('Error:', data.message);
+        }
+      })
+      .catch((err) => {
+        console.error('Error adding ingredient:', err);
       });
-
-      const data = await response.json();
-
-      if (data.success) {
-        setMessage('Ingredient added successfully!');
-        setName('');
-        setQuantity('');
-        setUnit('');
-      } else {
-        setMessage('Failed to add ingredient.');
-      }
-    } catch (error) {
-      console.error('Error adding ingredient:', error);
-      setMessage('Server error. Try again later.');
-    }
   };
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
-      <h2>Add Ingredient</h2>
-
-      <input
-        type="text"
-        placeholder="Ingredient Name"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
-
-      <input
-        type="number"
-        placeholder="Quantity"
-        value={quantity}
-        onChange={(e) => setQuantity(e.target.value)}
-      />
-
-      <select value={unit} onChange={(e) => setUnit(e.target.value)}>
-        <option value="">Select Unit</option>
-        <option value="g">g</option>
-        <option value="kg">kg</option>
-        <option value="ml">ml</option>
-        <option value="l">l</option>
-        <option value="pcs">pcs</option>
-        {/* Add more units if needed */}
-      </select>
-
-      <button type="submit">Add</button>
-
-      {message && <p className={styles.message}>{message}</p>}
+      <div className={styles.inputWrapper}>
+        <input
+          type="text"
+          placeholder=" "
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          className={styles.input}
+          required
+        />
+        <label>Ingredient Name</label>
+      </div>
+      
+      <div className={styles.inputWrapper}>
+        <input
+          type="number"
+          placeholder=" "
+          value={quantity}
+          onChange={(e) => setQuantity(e.target.value)}
+          className={styles.input}
+          required
+        />
+        <label>Quantity</label>
+      </div>
+      
+      <div className={styles.inputWrapper}>
+        <select
+          value={unit}
+          onChange={(e) => setUnit(e.target.value)}
+          className={styles.select}
+          required
+        >
+         
+          <option value=""></option>
+          <option value="g">grams</option>
+          <option value="Kg">Kilograms</option>
+          <option value="ml">ml</option>
+          <option value="tablespoons">tablespoons</option>
+          <option value="liters">Liters</option>
+          <option value="pieces">pieces</option>
+        </select>
+        <label>Unit</label>
+      </div>
+      
+      <button type="submit" className={styles.button}>
+        Add Ingredient
+      </button>
     </form>
   );
 };

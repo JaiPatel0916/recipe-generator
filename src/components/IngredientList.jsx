@@ -1,29 +1,26 @@
-// src/components/IngredientList.jsx
 
-import React, { useEffect, useState } from 'react';
+
+import React, { useEffect } from 'react';
 import styles from './IngredientList.module.css';
 
-const IngredientList = () => {
-  const [ingredients, setIngredients] = useState([]); // State to store ingredients
-  const [loading, setLoading] = useState(true); // Show loader while fetching
-
-  // Fetch ingredients from backend on component mount
+const IngredientList = ({ ingredients, setIngredients }) => {
+  // ✅ Fetch ingredients from backend on component load
   useEffect(() => {
     fetch('http://localhost:5500/api/ingredients/all')
-      .then(res => res.json())
-      .then(data => {
+      .then((res) => res.json())
+      .then((data) => {
         if (data.success) {
-          setIngredients(data.ingredients); // Save to state
+          setIngredients(data.ingredients); // Set fetched ingredients
+        } else {
+          console.error('Failed to fetch ingredients');
         }
-        setLoading(false);
       })
-      .catch(err => {
+      .catch((err) => {
         console.error('Error fetching ingredients:', err);
-        setLoading(false);
       });
-  }, []);
+  }, [setIngredients]);
 
-  // Handle delete button click
+
   const handleDelete = (id) => {
     fetch(`http://localhost:5500/api/ingredients/delete/${id}`, {
       method: 'DELETE',
@@ -41,11 +38,22 @@ const IngredientList = () => {
 
   return (
     <div className={styles.container}>
-      <h2>Ingredient List</h2>
+      
 
-      {loading ? (
-        <p>Loading ingredients...</p>
-      ) : ingredients.length === 0 ? (
+      <h2>Ingredient List</h2>
+      <span className={styles.floatingEmoji + ' ' + styles.floatingEmoji1}>🍞</span>
+      <span className={styles.floatingEmoji + ' ' + styles.floatingEmoji2}>🥕</span>
+      <span className={`${styles.floatingEmoji} ${styles.floatingEmoji1}`}>🍕</span>
+       <span className={`${styles.floatingEmoji} ${styles.floatingEmoji2}`}>🥑</span>
+        <span className={`${styles.floatingEmoji} ${styles.floatingEmoji3}`}>🍓</span>
+      <span className={`${styles.floatingEmoji} ${styles.floatingEmoji4}`}>🧀</span>
+      <span className={`${styles.floatingEmoji} ${styles.floatingEmoji5}`}>🍍</span>
+      <span className={`${styles.floatingEmoji} ${styles.floatingEmoji6}`}>🥦</span>
+      
+
+
+
+      {ingredients.length === 0 ? (
         <p>No ingredients found.</p>
       ) : (
         <div className={styles.cardContainer}>
@@ -58,8 +66,12 @@ const IngredientList = () => {
               </button>
             </div>
           ))}
-        </div>
+            
+          </div>
+          
+          
       )}
+      
     </div>
   );
 };

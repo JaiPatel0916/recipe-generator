@@ -1,13 +1,136 @@
+/* src/index.css or global stylesheet */
+/* In index.css or App.css */
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
+  background-image: url('https://www.wallpaperflare.com/static/226/1021/261/food-tomatoes-hamburgers-salad-wallpaper.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  height: 100vh;
+  
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+/* Parent container for centering the button */
+.button-container {
+  display: flex;
+  /* Enable flexbox */
+  justify-content: center;
+  /* Center horizontally */
+  align-items: center;
+  /* Center vertically */
+  height: 10vh;
+  /* Full viewport height */
+  width: 100%;
+  /* Full width */
+}
+
+/* Style for the Get Recipes button */
+.get-recipes-btn {
+  background: linear-gradient(45deg, #ff6f61, #ff3b30);
+  color: white;
+  padding: 1rem 3rem;
+  font-size: 1.4rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease-out;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  /* Soft shadow for the floating effect */
+  overflow: hidden;
+}
+
+/* Hover effect */
+.get-recipes-btn:hover {
+  background: linear-gradient(45deg, #ff3b30, #ff6f61);
+  /* Reverse gradient on hover */
+  transform: translateY(-5px);
+  /* Move the button up slightly */
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  /* Stronger shadow on hover */
+}
+
+/* Button active (when clicked) */
+.get-recipes-btn:active {
+  transform: translateY(2px);
+  /* Button "press" effect */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  /* Reset shadow */
+}
+
+/* Button text shadow for extra pop */
+.get-recipes-btn span {
+  text-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Optional: Animated gradient background for even more modern effect */
+@keyframes gradientAnimation {
+  0% {
+    background: linear-gradient(45deg, #ff6f61, #ff3b30);
+  }
+
+  50% {
+    background: linear-gradient(45deg, #ff3b30, #ff6f61);
+  }
+
+  100% {
+    background: linear-gradient(45deg, #ff6f61, #ff3b30);
+  }
+}
+
+.get-recipes-btn {
+  animation: gradientAnimation 4s infinite linear;
+}
+/* Main heading style with glassmorphism effect */
+h1 {
+  font-size: 3rem;
+  text-align: center;
+  color: #fff;
+  /* White color for better contrast */
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 20px;
+  margin-bottom: 30px;
+  position: relative;
+  animation: fadeIn 1s ease-in-out;
+  padding: 20px;
+  z-index: 1;
+  /* Ensure it appears above background */
+  background: rgba(255, 255, 255, 0.2);
+  /* Slight white background */
+  border-radius: 15px;
+  /* Rounded corners */
+  backdrop-filter: blur(10px);
+  /* Blur effect for glassmorphism */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  /* Subtle border for a glassy look */
+}
+
+/* Add a decorative line under the heading */
+h1::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  width: 100px;
+  height: 3px;
+  background-color: #ff6f61;
+  transform: translateX(-50%);
+}
+
+/* Keyframe animation for fading in the title */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
 }
